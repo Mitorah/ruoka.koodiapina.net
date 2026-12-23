@@ -1,0 +1,31 @@
+# Dependabot keeps dependencies current. Security updates (enabled in the
+# repo's Settings -> Code security) open a PR as soon as an advisory
+# affects us; the version updates below run monthly. Each Dependabot PR
+# triggers the "Dependabot PR review" Claude scheduled task, which
+# verifies it and merges patch/minor updates.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for all minor/patch bumps; majors still get their own PR.
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "ci"
